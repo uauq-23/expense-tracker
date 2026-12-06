@@ -4,7 +4,7 @@ A personal expense tracker: sign in, record income and expenses, filter by month
 
 ## Status
 
-- [ ] Project structure and Docker database
+- [x] Project structure and Docker database
 - [ ] Database schema and migrations
 - [ ] Auth endpoints with JWT
 - [ ] Transaction CRUD with month filter
@@ -23,4 +23,19 @@ Node.js, Express, PostgreSQL, JWT, React
 
 ## Run locally
 
-Setup instructions will be added once the project runs.
+1. Start PostgreSQL:
+
+   ```bash
+   cp .env.example .env
+   docker compose up -d
+   ```
+
+2. Start the API:
+
+   ```bash
+   cd backend
+   npm install
+   npm run dev
+   ```
+
+3. Check it works: http://localhost:3000/health should return `{"status":"ok"}`.
