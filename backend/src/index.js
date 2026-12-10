@@ -1,10 +1,6 @@
-import express from 'express';
+import { app } from './app.js';
 
-const app = express();
+if (!process.env.JWT_SECRET) throw new Error('JWT_SECRET is required');
+
 const port = process.env.PORT || 3000;
-
-app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
-});
-
 app.listen(port, () => console.log(`API listening on http://localhost:${port}`));
