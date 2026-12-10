@@ -5,7 +5,7 @@ A personal expense tracker: sign in, record income and expenses, filter by month
 ## Status
 
 - [x] Project structure and Docker database
-- [ ] Database schema and migrations
+- [x] Database schema and migrations
 - [ ] Auth endpoints with JWT
 - [ ] Transaction CRUD with month filter
 - [ ] Tests for auth and transactions
@@ -39,3 +39,7 @@ Node.js, Express, PostgreSQL, JWT, React
    ```
 
 3. Check it works: http://localhost:3000/health should return `{"status":"ok"}`.
+
+## Database
+
+`backend/db/init.sql` creates the tables and seeds the categories. Docker runs it only when the database volume is created for the first time. To rebuild the database from scratch, run `docker compose down -v` and then `docker compose up -d`.
