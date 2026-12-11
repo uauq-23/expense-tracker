@@ -7,7 +7,7 @@ A personal expense tracker: sign in, record income and expenses, filter by month
 - [x] Project structure and Docker database
 - [x] Database schema and migrations
 - [x] Auth endpoints with JWT
-- [ ] Transaction CRUD with month filter
+- [x] Transaction CRUD with month filter
 - [ ] Tests for auth and transactions
 - [ ] React login page and transaction list
 - [ ] Monthly spending chart
@@ -57,4 +57,8 @@ Node.js, Express, PostgreSQL, JWT, React
 | POST | `/auth/register` | `email`, `name`, `password` (min 8) | none | Create an account and return a token |
 | POST | `/auth/login` | `email`, `password` | none | Return a token |
 | GET | `/auth/me` | none | `Authorization: Bearer <token>` | Return the current user |
+| GET | `/transactions?month=YYYY-MM` | none | Bearer token | List your transactions, optionally for one month |
+| POST | `/transactions` | `category_id`, `amount` (whole number > 0), `occurred_on` (YYYY-MM-DD), `note` (optional) | Bearer token | Create a transaction |
+| PUT | `/transactions/:id` | same as POST | Bearer token | Update your transaction |
+| DELETE | `/transactions/:id` | none | Bearer token | Delete your transaction |
 | GET | `/health` | none | none | Health check |

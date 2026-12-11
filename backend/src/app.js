@@ -1,5 +1,6 @@
 import express from 'express';
 import { authRouter } from './auth.js';
+import { transactionsRouter } from './transactions.js';
 
 export const app = express();
 
@@ -10,6 +11,7 @@ app.get('/health', (req, res) => {
 });
 
 app.use('/auth', authRouter);
+app.use('/transactions', transactionsRouter);
 
 // Malformed JSON gets a 400 from express.json(); everything else is a server error.
 app.use((err, req, res, next) => {
